@@ -1,0 +1,22 @@
+{
+  "id": "gap_collector",
+  "enabled": true,
+  "requires": [],
+  "slots": [
+    {
+      "name": "explorer.comparison-details",
+      "component": "CollectedGapHistory",
+      "order": 10
+    },
+    {
+      "name": "explorer.comparison-jumps",
+      "component": "CollectedGapHistoryLink"
+    }
+  ],
+  "api": [
+    {
+      "path": "/api/collected-gaps",
+      "handler": "CollectedGapsApi"
+    }
+  ]
+}

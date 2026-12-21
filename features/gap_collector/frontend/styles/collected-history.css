@@ -1,0 +1,4 @@
+.collected-history-controls { margin-top: .75rem; }
+.collected-history-range { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .9rem; margin-bottom: .45rem; }
+.collected-history-controls .gap-history-values { margin-block: .55rem; }
+#live-gap-history-collected { scroll-margin-block-start: var(--jump-offset); }

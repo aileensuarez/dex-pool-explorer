@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "capturedAt": "2026-12-20T21:22:03.393Z",
+  "metric": "price",
+  "left": {
+    "network": "ethereum",
+    "address": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8",
+    "baseSymbol": "WETH",
+    "quoteSymbol": "USDC",
+    "baseAddress": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "quoteAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "fee": "0.30%",
+    "dex": "Uniswap v3"
+  },
+  "right": {
+    "network": "base",
+    "address": "0x6c561b446416e1a00e8e93e221854d6ea4171372",
+    "baseSymbol": "WETH",
+    "quoteSymbol": "USDC",
+    "baseAddress": "0x4200000000000000000000000000000000000006",
+    "quoteAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "fee": "0.30%",
+    "dex": "Uniswap v3"
+  },
+  "rows": [
+    {
+      "provider": "dexscreener",
+      "left": {
+        "value": 1548.69,
+        "fetchedAt": "2026-12-20T21:22:02.817605+00:00",
+        "error": null
+      },
+      "right": {
+        "value": 1547.72,
+        "fetchedAt": "2026-12-20T21:22:02.78592+00:00",
+        "error": null
+      }
+    },
+    {
+      "provider": "geckoterminal",
+      "left": {
+        "value": 1546.28,
+        "fetchedAt": "2026-12-20T21:22:02.785728+00:00",
+        "error": null
+      },
+      "right": {
+        "value": 1546.28,
+        "fetchedAt": "2026-12-20T21:22:02.793933+00:00",
+        "error": null
+      }
+    },
+    {
+      "provider": "dexpaprika",
+      "left": {
+        "value": 1549.3696742476723,
+        "fetchedAt": "2026-12-20T21:22:03.392382+00:00",
+        "error": null
+      },
+      "right": {
+        "value": 1547.9309592355528,
+        "fetchedAt": "2026-12-20T21:22:03.341816+00:00",
+        "error": null
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "checkedAt": "2026-12-20T21:22:04.596Z",
+      "market": {
+        "hourStartsAt": "2026-12-20T21:00:00+00:00",
+        "hourComplete": false,
+        "geckoTerminal": {
+          "items": [],
+          "error": "The selected UTC hour is still in progress.",
+          "fetchedAt": null
+        },
+        "dexPaprika": {
+          "items": [],
+          "error": "The selected UTC hour is still in progress.",
+          "fetchedAt": null
+        },
+        "nearestSwap": {
+          "hash": "0x03f7e23db82af380fcee606d87c39ef4e29b37576e481edd6a3169a7a73c7748",
+          "occurredAt": "2026-12-20T21:21:11+00:00",
+          "tokenPriceUsd": 1546.28
+        },
+        "swapNote": null
+      },
+      "previousHour": {
+        "hourStartsAt": "2026-12-20T20:00:00+00:00",
+        "hourComplete": true,
+        "geckoTerminal": {
+          "items": [
+            {
+              "startsAt": "2026-12-20T20:00:00+00:00",
+              "close": 1544.93,
+              "volume": 282878.5790309047
+            }
+          ],
+          "error": null,
+          "fetchedAt": "2026-12-20T21:22:04.028497+00:00"
+        },
+        "dexPaprika": {
+          "items": [
+            {
+              "startsAt": "2026-12-20T20:00:00+00:00",
+              "close": 1549.1646378133396,
+              "volume": 283391
+            }
+          ],
+          "error": null,
+          "fetchedAt": "2026-12-20T21:22:03.606614+00:00"
+        }
+      },
+      "onChainSwap": {
+        "priceUsdcPerWeth": 1553.35602057,
+        "blockNumber": 26674244,
+        "blockTime": "2026-12-20T21:21:11+00:00",
+        "transactionHash": "0x03f7e23db82af380fcee606d87c39ef4e29b37576e481edd6a3169a7a73c7748"
+      }
+    },
+    {
+      "checkedAt": "2026-12-20T21:22:04.596Z",
+      "market": {
+        "hourStartsAt": "2026-12-20T21:00:00+00:00",
+        "hourComplete": false,
+        "geckoTerminal": {
+          "items": [],
+          "error": "The selected UTC hour is still in progress.",
+          "fetchedAt": null
+        },
+        "dexPaprika": {
+          "items": [],
+          "error": "The selected UTC hour is still in progress.",
+          "fetchedAt": null
+        },
+        "nearestSwap": {
+          "hash": "0xba1044c65c8521171720836a5e81d404182a08e8683117a36ed042c5ec582cb1",
+          "occurredAt": "2026-12-20T21:21:44+00:00",
+          "tokenPriceUsd": 1546.2
+        },
+        "swapNote": null
+      },
+      "previousHour": {
+        "hourStartsAt": "2026-12-20T20:00:00+00:00",
+        "hourComplete": true,
+        "geckoTerminal": {
+          "items": [
+            {
+              "startsAt": "2026-12-20T20:00:00+00:00",
+              "close": 1544.73,
+              "volume": 963240.4730154802
+            }
+          ],
+          "error": null,
+          "fetchedAt": "2026-12-20T21:22:04.594357+00:00"
+        },
+        "dexPaprika": {
+          "items": [
+            {
+              "startsAt": "2026-12-20T20:00:00+00:00",
+              "close": 1548.9173214639297,
+              "volume": 972834
+            }
+          ],
+          "error": null,
+          "fetchedAt": "2026-12-20T21:22:03.662209+00:00"
+        }
+      },
+      "onChainSwap": {
+        "priceUsdcPerWeth": 1552.38082463,
+        "blockNumber": 73056733,
+        "blockTime": "2026-12-20T21:22:02+00:00",
+        "transactionHash": "0xbf8789d7fb47315415bb177f28e33dd7660299b316d04f7ad41fd8d734ccb2c2"
+      }
+    }
+  ]
+}

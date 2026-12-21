@@ -1,0 +1,133 @@
+:root {
+  --field-size: 2.875rem;
+  --field-radius: .6rem;
+  --field-font: .875rem;
+  --control-surface: #0f1822;
+  --control-border: #586e79;
+  --control-hover: #72909a;
+  --control-error: #ffaba2;
+  --control-focus: #79ebc8;
+}
+
+.field { display: grid; align-content: start; gap: .4rem; min-width: 0; margin: 0; }
+.field-label {
+  display: block;
+  color: var(--muted);
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.field-control {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: var(--field-size);
+  padding: 0 .85rem;
+  border: 1px solid var(--control-border);
+  border-radius: var(--field-radius);
+  background: var(--control-surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--field-font);
+  line-height: 1.3;
+}
+.field-control::placeholder { color: var(--muted); opacity: 1; }
+.field-control:hover:not(:disabled) { border-color: var(--control-hover); }
+.field-control[aria-invalid=true] { border-color: var(--control-error); }
+input[type=search].field-control { -webkit-appearance: none; appearance: none; }
+.select-control { display: block; position: relative; min-width: 0; }
+.select-control select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-inline-end: 2.2rem;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.select-control::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 1rem;
+  top: 50%;
+  width: .43rem;
+  height: .43rem;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.primary-action {
+  width: auto;
+  flex: 0 0 auto;
+  color: #09241a;
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 650;
+  cursor: pointer;
+}
+.primary-action:hover:not(:disabled) { background: #79ebc8; border-color: #79ebc8; }
+.primary-action:disabled {
+  color: #a9bbb9;
+  background: #1d2b2d;
+  border-color: #3c5156;
+  cursor: default;
+}
+
+.segments {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: .22rem;
+  padding: .24rem;
+  border: 1px solid #3c4d57;
+  border-radius: .6rem;
+  background: var(--control-surface);
+}
+.segments button, .refresh-button {
+  min-height: 2.25rem;
+  padding: .35rem .7rem;
+  border: 1px solid transparent;
+  border-radius: .42rem;
+  color: var(--muted);
+  background: transparent;
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 550;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.segments button[aria-pressed=true] {
+  border-color: #50766d;
+  color: #d3fbed;
+  background: #213832;
+}
+.segments button:hover:not([aria-pressed=true]), .refresh-button:hover:not(:disabled, [aria-disabled=true]) {
+  color: var(--text);
+  background: #25343c;
+}
+.refresh-button { color: var(--text); border-color: var(--control-border); background: var(--control-surface); }
+.refresh-button:is(:disabled, [aria-disabled=true]) { color: var(--muted); cursor: default; }
+:is(button, input, select, summary, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--control-focus);
+  outline-offset: 3px;
+}
+
+.explorer details > summary {
+  width: fit-content;
+  max-width: 100%;
+  padding-block: .4rem;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: .85rem;
+  font-weight: 600;
+}
+.explorer details > summary:hover, .explorer details[open] > summary { color: var(--text); }
+
+@media (max-width: 48rem), (pointer: coarse) {
+  :root { --field-font: 1rem; }
+  .segments button, .refresh-button, .explorer details > summary { min-height: 2.75rem; }
+  .explorer details > summary { padding-block: .65rem; }
+}
+@media (forced-colors: active) {
+  .select-control::after { display: none; }
+  .select-control select { appearance: auto; padding-inline-end: .85rem; }
+}

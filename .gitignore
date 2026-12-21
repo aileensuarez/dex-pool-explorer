@@ -11,3 +11,5 @@ public/gen/
 
 .DS_Store
 *.log
+
+.local/

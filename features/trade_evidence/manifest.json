@@ -1,0 +1,21 @@
+{
+  "id": "trade_evidence",
+  "enabled": true,
+  "requires": [],
+  "api": [
+    {
+      "path": "/api/pools/[address]/evidence",
+      "handler": "TradeEvidenceApi"
+    },
+    {
+      "path": "/api/pools/[address]/on-chain-swap",
+      "handler": "OnChainSwapApi"
+    }
+  ],
+  "slots": [
+    {
+      "name": "explorer.pool-evidence",
+      "component": "PoolEvidence"
+    }
+  ]
+}

@@ -3,7 +3,13 @@
 import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import App, { type State } from './App';
-export type Head = { title: string; description: string; canonical: string | null };
+export type Head = {
+  title: string;
+  description: string;
+  canonical: string | null;
+  social: Record<string, string> | null;
+  structuredData: Record<string, unknown> | null;
+};
 
 function tag(selector: string, create: () => HTMLElement, value: string | null, attribute: string) {
   const found = document.head.querySelector(selector);
@@ -11,12 +17,30 @@ function tag(selector: string, create: () => HTMLElement, value: string | null, 
   (found ?? document.head.appendChild(create())).setAttribute(attribute, value);
 }
 
-function applyHead({ title, description, canonical }: Head) {
+function applyHead({ title, description, canonical, social, structuredData }: Head) {
   document.title = title;
   const meta = (name: string) => () => Object.assign(document.createElement('meta'), { name });
   tag('meta[name="description"]', meta('description'), description, 'content');
   tag('meta[name="robots"]', meta('robots'), canonical ? null : 'noindex, nofollow', 'content');
   tag('link[rel="canonical"]', () => Object.assign(document.createElement('link'), { rel: 'canonical' }), canonical, 'href');
+  const schema = document.head.querySelector('#page-structured-data');
+  if (structuredData) {
+    const script = schema ?? document.head.appendChild(Object.assign(document.createElement('script'), {
+      id: 'page-structured-data',
+      type: 'application/ld+json',
+    }));
+    script.textContent = JSON.stringify(structuredData);
+  } else {
+    schema?.remove();
+  }
+  document.head.querySelectorAll('meta[data-social-preview]').forEach(element => element.remove());
+  for (const [key, value] of Object.entries(social ?? {})) {
+    const element = document.createElement('meta');
+    element.setAttribute(key.startsWith('og:') ? 'property' : 'name', key);
+    element.content = value;
+    element.setAttribute('data-social-preview', '');
+    document.head.appendChild(element);
+  }
 }
 
 export default function Router({ initial }: { initial: State }) {

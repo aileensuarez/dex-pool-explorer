@@ -9,7 +9,7 @@ const exists = path => access(path).then(() => true, () => false);
 
 const FIELDS = {
   manifest: ['id', 'enabled', 'requires', 'pages', 'api', 'slots', 'replaces', 'retired'],
-  pages: ['path', 'label', 'area', 'component', 'loader', 'title', 'description', 'nav', 'icon', 'indexable', 'role'],
+  pages: ['path', 'label', 'area', 'component', 'loader', 'title', 'description', 'nav', 'icon', 'indexable', 'role', 'schemaType'],
   api: ['path', 'handler'],
   slots: ['name', 'component', 'order'],
 };

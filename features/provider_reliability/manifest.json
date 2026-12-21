@@ -1,0 +1,23 @@
+{
+  "id": "provider_reliability",
+  "enabled": true,
+  "requires": [],
+  "slots": [
+    {
+      "name": "explorer.comparison-details",
+      "component": "ProviderReliability"
+    },
+    {
+      "name": "explorer.pool-history",
+      "component": "ProviderDisagreement"
+    },
+    {
+      "name": "explorer.replay-sample-history",
+      "component": "ReplaySampleDisagreement"
+    },
+    {
+      "name": "explorer.replay-sample-action",
+      "component": "ReplayDisagreementLink"
+    }
+  ]
+}

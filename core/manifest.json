@@ -1,1 +1,35 @@
-{ "id": "core", "enabled": true, "requires": [], "pages": [] }
+{
+  "id": "core",
+  "enabled": true,
+  "requires": [],
+  "pages": [
+    {
+      "path": "/",
+      "label": "Compare pools",
+      "area": "public",
+      "component": "PoolExplorer",
+      "schemaType": "WebApplication",
+      "title": "DEX Pool Explorer",
+      "description": "Compare pool price, liquidity, and volume from three DEX data providers across Ethereum, Base, and Solana."
+    },
+    {
+      "path": "/about",
+      "label": "About",
+      "area": "public",
+      "component": "About",
+      "schemaType": "AboutPage",
+      "title": "About",
+      "description": "Learn how DEX Pool Explorer compares liquidity pools, verifies token identities, and puts provider readings in context."
+    },
+    {
+      "path": "/privacy",
+      "label": "Privacy",
+      "area": "public",
+      "component": "Privacy",
+      "schemaType": "WebPage",
+      "title": "Privacy",
+      "description": "See what DEX Pool Explorer stores in your browser and how it handles pool searches, CSV files, and shared reports."
+    }
+  ],
+  "api": [{ "path": "/api/pools", "handler": "PoolComparisonApi" }]
+}

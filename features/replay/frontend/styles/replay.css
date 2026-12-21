@@ -1,0 +1,36 @@
+.replay { display: grid; gap: 1rem; }
+.replay-import { padding: .45rem var(--panel-inset); }
+.replay-import-content {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem;
+  padding: .3rem 0 .65rem;
+}
+.replay-import-content .field { flex: 1 1 20rem; }
+.replay-import-content p { margin: 0; color: var(--muted); font-size: .82rem; overflow-wrap: anywhere; }
+.replay-file-message { flex-basis: 100%; }
+.replay-file-message:empty { display: none; }
+.replay-import [role=alert] { color: var(--control-error); }
+.network-matrix td .replay-stale { color: var(--status-warning); }
+.replay-file { height: auto; min-height: var(--field-size); padding: .3rem .55rem; }
+.replay-file::file-selector-button {
+  padding: .45rem .65rem; margin-inline-end: .6rem; border: 1px solid var(--control-border);
+  border-radius: .4rem; background: var(--panel); color: var(--text); font: inherit; cursor: pointer;
+}
+.replay-file::file-selector-button:hover { border-color: var(--control-focus); }
+.replay-pools { margin: .55rem var(--panel-inset) 0; }
+.replay-pools .network-choices { margin-block: .45rem 0; }
+.replay-capture { margin: .15rem 0 .45rem; color: var(--muted); font-size: .8rem; }
+.replay-pools h3 { margin: 0; font-size: .95rem; }
+.replay-pools h3 small { font-size: .75rem; color: var(--muted); font-weight: 400; }
+.replay-pools .pool-token-addresses > div { grid-template-columns: 5rem minmax(0, 1fr); }
+.replay-snapshot .panel-heading > div { min-width: 0; overflow-wrap: anywhere; }
+.replay-snapshot .sample-label {
+  display: inline-block; margin-top: .5rem; padding: .15rem .55rem;
+  border: 1px solid var(--border); border-radius: 2rem; background: var(--panel-tint);
+  color: var(--text); font-size: .75rem; font-weight: 550;
+}
+.replay-swap-table { margin-top: .55rem; }
+#replay-gap-history, #replay-snapshot-heading, #replay-import { scroll-margin-block-start: var(--jump-offset); }
+.replay-next { display: flex; padding: 0 var(--panel-inset) 1rem; }
+@media (max-width: 29rem) {
+  .replay-snapshot .panel-heading .primary-action, .replay-next .primary-action { width: 100%; }
+}

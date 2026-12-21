@@ -46,7 +46,7 @@ export async function register() {
       if (page.loader) await need(join(dirOf(id), 'backend/loaders', `${page.loader}.cs`));
       n++;
       const svg = page.icon && (await readFile(join(dirOf(id), page.icon), 'utf8'));
-      const { component, loader, title, description, ...info } = page;
+      const { component, loader, title, description, schemaType, ...info } = page;
       pages.push({ ...info, icon: svg ? svg.trim() : undefined, indexable: page.indexable ?? page.area === 'public', feature: id, dynamic: Boolean(loader) || page.path.includes('[') });
     }
     for (const api of m.api ?? []) {

@@ -1,0 +1,10 @@
+{
+  "id": "replay",
+  "enabled": true,
+  "requires": [],
+  "slots": [
+    { "name": "explorer.hero-action", "component": "ReplaySampleButton", "order": 10 },
+    { "name": "explorer.view-navigation", "component": "ReplayViewButton" },
+    { "name": "explorer.view-content", "component": "ReplayView" }
+  ]
+}

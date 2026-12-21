@@ -19,7 +19,8 @@ class Pages(Site site, List<Manifests.Module> modules)
 
     private record State(int Status, string Route, object? Data, IReadOnlyDictionary<string, string> Params, object? User);
 
-    private record Head(string Title, string Description, string? Canonical);
+    private record Head(string Title, string Description, string? Canonical,
+        IReadOnlyDictionary<string, string>? Social, IReadOnlyDictionary<string, object>? StructuredData);
 
     public void Map(WebApplication app)
     {
@@ -75,10 +76,59 @@ class Pages(Site site, List<Manifests.Module> modules)
         var ok = status == 200;
         var title = !ok ? $"Error {status}" : result?.Title ?? page?.Text("title") ?? page?.Text("label");
         var indexable = result?.Indexable ?? page?.Indexable ?? false;
-        return new Head(
-            !ok ? title! : title is null ? site.Name : $"{title} · {site.Name}",
-            result?.Description ?? page?.Text("description") ?? site.Description,
-            ok && indexable && !site.IsPrivate ? site.Url + context.Request.Path.ToUriComponent() : null);
+        var pageTitle = !ok ? title! : title is null || title == site.Name ? site.Name : $"{title} · {site.Name}";
+        var description = result?.Description ?? page?.Text("description") ?? site.Description;
+        var url = site.Url + context.Request.Path.ToUriComponent();
+        var canonical = ok && indexable && !site.IsPrivate ? url : null;
+        var publicPage = ok && !site.IsPrivate && page?.Text("area") == "public";
+        var schemaType = page?.Text("schemaType");
+        return new Head(pageTitle, description, canonical,
+            publicPage ? SocialTags(pageTitle, description, url) : null,
+            publicPage && canonical is not null && schemaType is not null
+                ? Schema(schemaType, pageTitle, description, canonical) : null);
+    }
+
+    private Dictionary<string, object> Schema(string type, string title, string description, string canonical)
+    {
+        var schema = new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = type,
+            ["name"] = title,
+            ["description"] = description,
+            ["url"] = canonical,
+            ["isPartOf"] = new Dictionary<string, string>
+            {
+                ["@type"] = "WebSite",
+                ["name"] = site.Name,
+                ["url"] = site.Url + "/",
+            },
+        };
+        if (site.SocialImage is { } image) schema["image"] = site.Url + image.Path;
+        return schema;
+    }
+
+    private Dictionary<string, string>? SocialTags(string title, string description, string url)
+    {
+        if (site.SocialImage is not { } image) return null;
+        var imageUrl = site.Url + image.Path;
+        return new()
+        {
+            ["og:type"] = "website",
+            ["og:site_name"] = site.Name,
+            ["og:title"] = title,
+            ["og:description"] = description,
+            ["og:url"] = url,
+            ["og:image"] = imageUrl,
+            ["og:image:width"] = image.Width.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            ["og:image:height"] = image.Height.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            ["og:image:alt"] = image.Alt,
+            ["twitter:card"] = "summary_large_image",
+            ["twitter:title"] = title,
+            ["twitter:description"] = description,
+            ["twitter:image"] = imageUrl,
+            ["twitter:image:alt"] = image.Alt
+        };
     }
 
     private async Task Send(HttpContext context, State state, Page? page, PageResult? result)
@@ -107,6 +157,17 @@ class Pages(Site site, List<Manifests.Module> modules)
             + $"<meta name=\"description\" content=\"{WebUtility.HtmlEncode(head.Description)}\">\n  "
             + (head.Canonical is null ? "<meta name=\"robots\" content=\"noindex, nofollow\">"
                 : $"<link rel=\"canonical\" href=\"{WebUtility.HtmlEncode(head.Canonical)}\">");
+        if (head.Social is not null)
+            foreach (var (key, value) in head.Social)
+            {
+                var attribute = key.StartsWith("og:", StringComparison.Ordinal) ? "property" : "name";
+                tags += $"\n  <meta {attribute}=\"{key}\" content=\"{WebUtility.HtmlEncode(value)}\" data-social-preview>";
+            }
+        if (head.StructuredData is not null)
+        {
+            var json = JsonSerializer.Serialize(head.StructuredData, JsonSerializerOptions.Web);
+            tags += $"\n  <script type=\"application/ld+json\" id=\"page-structured-data\">{json}</script>";
+        }
         string template;
         var body = "";
         if (dev)

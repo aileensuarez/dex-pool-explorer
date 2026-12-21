@@ -1,0 +1,119 @@
+{
+  "report": {
+    "version": 1,
+    "capturedAt": "2026-12-17T23:40:00.000Z",
+    "metric": "price",
+    "priceBasis": "five-minute-candle-close",
+    "left": {
+      "network": "ethereum",
+      "address": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8",
+      "baseSymbol": "WETH",
+      "quoteSymbol": "USDC",
+      "baseAddress": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "quoteAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "fee": "0.30%"
+    },
+    "right": {
+      "network": "base",
+      "address": "0x6c561b446416e1a00e8e93e221854d6ea4171372",
+      "baseSymbol": "WETH",
+      "quoteSymbol": "USDC",
+      "baseAddress": "0x4200000000000000000000000000000000000006",
+      "quoteAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "fee": "0.30%",
+      "dex": "Uniswap v3"
+    },
+    "rows": [
+      {
+        "provider": "dexscreener",
+        "left": {
+          "value": null,
+          "fetchedAt": null,
+          "error": "Historical candle data was not used for this provider."
+        },
+        "right": {
+          "value": null,
+          "fetchedAt": null,
+          "error": "Historical candle data was not used for this provider."
+        }
+      },
+      {
+        "provider": "geckoterminal",
+        "left": {
+          "value": 1437.19,
+          "fetchedAt": "2026-12-20T23:10:28.667Z",
+          "error": null
+        },
+        "right": {
+          "value": 1432.8999999999999,
+          "fetchedAt": "2026-12-20T23:10:28.667Z",
+          "error": null
+        }
+      },
+      {
+        "provider": "dexpaprika",
+        "left": {
+          "value": null,
+          "fetchedAt": null,
+          "error": "Historical candle data was not used for this provider."
+        },
+        "right": {
+          "value": null,
+          "fetchedAt": null,
+          "error": "Historical candle data was not used for this provider."
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "checkedAt": "2026-12-20T23:17:08.108Z",
+        "onChainSwap": {
+          "priceUsdcPerWeth": 1438.88856658,
+          "blockNumber": 26653408,
+          "blockTime": "2026-12-17T23:39:59.000Z",
+          "transactionHash": "0x40cd7fe0976cbbf1ca5de535531892f25390674b2197071b5cf5125adb602d92"
+        }
+      },
+      {
+        "checkedAt": "2026-12-20T23:17:08.108Z",
+        "onChainSwap": {
+          "priceUsdcPerWeth": 1437.72015613,
+          "blockNumber": 71801972,
+          "blockTime": "2026-12-17T23:39:30.000Z",
+          "transactionHash": "0x74b2db5c6b1522c6820df49dbf9ceeb34fa8f2083efd76b8aa4dfe132fd87941"
+        }
+      }
+    ]
+  },
+  "closes": [
+    {
+      "endedAt": "2026-12-17T23:30:00.000Z",
+      "ethereum": 1453.87,
+      "base": 1451.9499999999998
+    },
+    {
+      "endedAt": "2026-12-17T23:35:00.000Z",
+      "ethereum": 1448.2799999999997,
+      "base": 1439.3199999999997
+    },
+    {
+      "endedAt": "2026-12-17T23:40:00.000Z",
+      "ethereum": 1437.19,
+      "base": 1432.8999999999999
+    }
+  ],
+  "followUp": {
+    "capturedAt": "2026-12-17T23:45:00.000Z",
+    "ethereum": 1432.3199999999997,
+    "base": 1434.04
+  },
+  "resolution": {
+    "capturedAt": "2026-12-17T23:50:00.000Z",
+    "ethereum": 1433.4299999999998,
+    "base": 1434.1299999999999
+  },
+  "sources": [
+    "https://api.geckoterminal.com/api/v2/networks/eth/pools/0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8/ohlcv/minute?aggregate=5&limit=5&before_timestamp=1797551399&currency=usd&token=0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "https://api.geckoterminal.com/api/v2/networks/base/pools/0x6c561b446416e1a00e8e93e221854d6ea4171372/ohlcv/minute?aggregate=5&limit=5&before_timestamp=1797551399&currency=usd&token=0x4200000000000000000000000000000000000006"
+  ]
+}

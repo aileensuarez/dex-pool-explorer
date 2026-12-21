@@ -1,0 +1,38 @@
+{
+  "id": "disagreement_inbox",
+  "enabled": true,
+  "requires": [
+    "gap_collector",
+    "gap_inspection",
+    "trade_evidence"
+  ],
+  "slots": [
+    {
+      "name": "explorer.hero-action",
+      "component": "RealIncidentLink",
+      "order": 20
+    },
+    {
+      "name": "explorer.comparison-jumps",
+      "component": "DisagreementInboxLink",
+      "order": 40
+    }
+  ],
+  "pages": [
+    {
+      "path": "/disagreements",
+      "label": "Disagreement inbox",
+      "area": "public",
+      "component": "DisagreementInboxPage",
+      "title": "DEX Pool Explorer | Disagreement inbox",
+      "description": "Review sustained price gaps reported for the collected Ethereum and Base WETH/USDC pools.",
+      "indexable": false
+    }
+  ],
+  "api": [
+    {
+      "path": "/api/disagreements",
+      "handler": "DisagreementInboxApi"
+    }
+  ]
+}

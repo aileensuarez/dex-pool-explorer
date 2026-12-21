@@ -1,0 +1,48 @@
+.evidence-panel { margin-top: 1rem; }
+.evidence-pool, .evidence-content { padding-inline: var(--panel-inset); }
+.evidence-pool, .evidence-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .55rem 1rem;
+}
+.evidence-pool p, .evidence-meta, .evidence-swaps > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .79rem;
+}
+.evidence-meta { margin-block: .6rem; }
+.evidence-content { padding-bottom: 1.15rem; }
+.evidence-charts.timeline { padding: .6rem 0 0; }
+.evidence-chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.evidence-chart-grid > div {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+}
+.evidence-chart-grid h3 { margin: .7rem .75rem 0; font-size: .86rem; }
+.evidence-chart-grid .history-canvas { height: 10.5rem; }
+.evidence-charts .timeline-control { margin-top: .55rem; }
+.evidence-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  margin: 0 0 .75rem;
+  padding: 0;
+  list-style: none;
+  font-size: .79rem;
+}
+.evidence-legend li { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem; }
+.evidence-legend li i { width: .55rem; height: .55rem; border-radius: 50%; }
+.evidence-legend li span { color: var(--muted); }
+.evidence-legend li span:empty { display: none; }
+.evidence-hour { margin-top: .55rem; }
+.evidence-swaps h3 small { margin-left: .35rem; color: var(--muted); font-weight: 400; }
+.evidence-swaps h3 { margin: 1.2rem 0 .65rem; font-size: .95rem; }
+.evidence-swaps .evidence-meta h3 { margin: 0; }
+.market-data-table [data-side="Buy"] { color: var(--accent); }
+.market-data-table [data-side="Sell"] { color: #ff9a9a; }
+@media (max-width: 640px) {
+  .evidence-chart-grid { grid-template-columns: minmax(0, 1fr); }
+}

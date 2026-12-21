@@ -1,0 +1,89 @@
+[
+  {
+    "id": "weth-usdc-005",
+    "address": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+    "fee": "0.05%",
+    "baseSymbol": "WETH",
+    "quoteSymbol": "USDC",
+    "baseAddress": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "quoteAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "network": "ethereum",
+    "onChainSwapEvidence": true
+  },
+  {
+    "id": "weth-usdc-030",
+    "address": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8",
+    "fee": "0.30%",
+    "baseSymbol": "WETH",
+    "quoteSymbol": "USDC",
+    "baseAddress": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "quoteAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "network": "ethereum",
+    "onChainSwapEvidence": true
+  },
+  {
+    "id": "weth-usdt-005",
+    "address": "0x11b815efb8f581194ae79006d24e0d814b7697f6",
+    "fee": "0.05%",
+    "baseSymbol": "WETH",
+    "quoteSymbol": "USDT",
+    "baseAddress": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "quoteAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "network": "ethereum"
+  },
+  {
+    "id": "wbtc-weth-030",
+    "address": "0xcbcdf9626bc03e24f779434178a73a0b4bad62ed",
+    "fee": "0.30%",
+    "baseSymbol": "WBTC",
+    "quoteSymbol": "WETH",
+    "baseAddress": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+    "quoteAddress": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "network": "ethereum"
+  },
+  {
+    "id": "uni-weth-030",
+    "address": "0x1d42064fc4beb5f8aaf85f4617ae8b3b5b8bd801",
+    "fee": "0.30%",
+    "baseSymbol": "UNI",
+    "quoteSymbol": "WETH",
+    "baseAddress": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+    "quoteAddress": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "network": "ethereum"
+  },
+  {
+    "id": "base-weth-usdc-030",
+    "address": "0x6c561b446416e1a00e8e93e221854d6ea4171372",
+    "fee": "0.30%",
+    "baseSymbol": "WETH",
+    "quoteSymbol": "USDC",
+    "baseAddress": "0x4200000000000000000000000000000000000006",
+    "quoteAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "dex": "Uniswap v3",
+    "network": "base",
+    "onChainSwapEvidence": true
+  },
+  {
+    "id": "base-weth-usdc-005",
+    "address": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+    "fee": "0.05%",
+    "baseSymbol": "WETH",
+    "quoteSymbol": "USDC",
+    "baseAddress": "0x4200000000000000000000000000000000000006",
+    "quoteAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "dex": "Uniswap v3",
+    "network": "base",
+    "onChainSwapEvidence": true
+  },
+  {
+    "id": "solana-sol-usdc-orca",
+    "address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+    "fee": null,
+    "baseSymbol": "SOL",
+    "quoteSymbol": "USDC",
+    "baseAddress": "So11111111111111111111111111111111111111112",
+    "quoteAddress": "EPjFWdd5AufqSSqeM2N1xzybapC8G4wEGGkZwyTDt1v",
+    "dex": "Orca",
+    "network": "solana"
+  }
+]

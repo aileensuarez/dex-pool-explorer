@@ -1,0 +1,33 @@
+{
+  "id": "gap_inspection",
+  "enabled": true,
+  "requires": [],
+  "api": [
+    {
+      "path": "/api/gap-evidence",
+      "handler": "GapEvidenceApi"
+    }
+  ],
+  "slots": [
+    {
+      "name": "explorer.gap-inspection",
+      "component": "GapInspection"
+    },
+    {
+      "name": "explorer.hero-action",
+      "component": "CaseStudyLink",
+      "order": 30
+    }
+  ],
+  "pages": [
+    {
+      "path": "/gap-report",
+      "label": "Gap report",
+      "area": "public",
+      "component": "GapReportPage",
+      "title": "DEX Pool Explorer | Gap report",
+      "description": "Open an archived gap report or explore a real Ethereum and Base WETH/USDC case study.",
+      "indexable": false
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import NavLinks, { type NavItem } from './NavLinks';
+import ProjectFooter from './ProjectFooter';
 
 type Props = { name: string; links: NavItem[]; current?: string; header?: ReactNode; footer?: ReactNode; children: ReactNode };
 
@@ -18,7 +19,16 @@ export default function PublicShell({ name, links, current, header, footer, chil
       <main id="content" className="page">{children}</main>
       <footer className="bar foot">
         {footer}
-        <p>© {new Date().getFullYear()} {name}</p>
+        <ProjectFooter
+          name={name}
+          year={new Date().getUTCFullYear()}
+          projectId="dex-pool-explorer"
+          sourceHref="https://github.com/aileensuarez/dex-pool-explorer"
+          notesPath="/notes/comparing-dex-pool-prices-across-networks"
+          about={{ label: 'About', href: '/about' }}
+          privacyHref="/privacy#privacy"
+          projectLinks={[{ label: 'Historical replay', href: '/disagreements#portfolio-event' }]}
+        />
       </footer>
     </>
   );

@@ -1,0 +1,20 @@
+.market-data-table {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+}
+.market-data-table thead th { color: var(--muted); font-weight: 600; }
+.market-data-table tbody tr { border-top: 1px solid var(--border); }
+.market-data-table table {
+  font-size: .79rem;
+  font-variant-numeric: tabular-nums;
+}
+.market-data-table th, .market-data-table td { padding: .55rem .65rem; }
+.market-data-table td:nth-child(2), .market-data-table td:nth-child(3),
+.market-data-table thead th:nth-child(2), .market-data-table thead th:nth-child(3) { text-align: right; }
+.market-data-table time { display: block; color: var(--muted); font-size: .72rem; font-weight: 400; }
+.market-data-table a { color: var(--accent); overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .market-data-table th, .market-data-table td { padding: .5rem .3rem; overflow-wrap: anywhere; }
+}

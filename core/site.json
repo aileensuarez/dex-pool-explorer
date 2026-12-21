@@ -1,6 +1,12 @@
 {
-  "name": "My App",
-  "description": "Describe what this site is for in one sentence.",
+  "name": "DEX Pool Explorer",
+  "description": "Compare DEX data providers for the same Ethereum liquidity pool.",
   "url": "http://localhost:3000",
-  "mode": "public"
+  "mode": "public",
+  "socialImage": {
+    "path": "/social/dex-pool-explorer-social-preview.png",
+    "width": 1280,
+    "height": 640,
+    "alt": "DEX Pool Explorer, Compare DEX data feeds. Three colored chart lines diverge and converge on a dark background."
+  }
 }
