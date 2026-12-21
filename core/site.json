@@ -4,9 +4,9 @@
   "url": "http://localhost:3000",
   "mode": "public",
   "socialImage": {
-    "path": "/social/dex-pool-explorer-social-preview.png",
+    "path": "/social/dex-pool-explorer-social-preview-v2.png",
     "width": 1280,
     "height": 640,
-    "alt": "DEX Pool Explorer, Compare DEX data feeds. Three colored chart lines diverge and converge on a dark background."
+    "alt": "DEX Pool Explorer. Compare prices across chains. Two chart lines diverge and converge on a dark background."
   }
 }

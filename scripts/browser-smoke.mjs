@@ -811,7 +811,7 @@ test('public page JSON-LD uses canonical URLs and follows in-place navigation', 
     assert.equal(schema['@type'], type);
     assert.equal(schema.url, siteUrl + path.split('?')[0]);
     assert.ok(html.includes(`<link rel="canonical" href="${schema.url}">`));
-    assert.equal(schema.image, siteUrl + '/social/dex-pool-explorer-social-preview.png');
+    assert.equal(schema.image, siteUrl + '/social/dex-pool-explorer-social-preview-v2.png');
   }
   for (const path of ['/disagreements', '/gap-report', '/missing']) {
     const response = await fetch(origin + path);
