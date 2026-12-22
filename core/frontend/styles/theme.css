@@ -21,10 +21,8 @@ a { color: inherit; text-underline-offset: .2em; }
 .brand { display: inline-flex; gap: .75rem; align-items: center; text-decoration: none; font-size: .87rem; letter-spacing: .01em; }
 .brand::before {
   content: "";
-  width: 1.65rem; height: 1.65rem; border: 1px solid #387d6b; border-radius: .42rem;
-  background: linear-gradient(var(--accent), var(--accent)) 6px 12px / 3px 6px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) 11px 8px / 3px 10px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) 16px 5px / 3px 13px no-repeat, #18302d;
+  width: 1.65rem; height: 1.65rem;
+  background: url('/dex-pool-icon.svg') center / contain no-repeat;
 }
 .page { max-width: 77rem; padding: 0 clamp(1rem, 3vw, 2rem); }
 .foot { border: 0; border-top: 1px solid var(--border); color: var(--muted); font-size: .75rem; }
