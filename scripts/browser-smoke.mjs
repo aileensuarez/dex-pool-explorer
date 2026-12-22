@@ -798,6 +798,36 @@ test('the server preserves an unreadable inbox archive and serves coverage after
   assert.equal(await readFile(join(localData, saved[0]), 'utf8'), '{ "events": null }');
 });
 
+test('skip links and page navigation focus the landmark without outlining the page', async () => {
+  const page = await browser.newPage();
+  try {
+    await page.goto(origin);
+    const main = page.locator('main');
+    const active = page.locator(':focus');
+    const outline = element => element.evaluate(node => getComputedStyle(node).outlineStyle);
+    assert.equal(await outline(main), 'none');
+    await page.keyboard.press('Tab');
+    assert.equal(await active.innerText(), 'Skip to content');
+    assert.equal(await outline(active), 'solid');
+    await page.keyboard.press('Enter');
+    await page.waitForURL('**/#content');
+    assert.equal(await active.getAttribute('id'), 'content');
+    assert.equal(await outline(main), 'none');
+
+    const about = page.locator('footer').getByRole('link', { name: 'About', exact: true });
+    await about.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForURL('**/about');
+    assert.equal(await active.getAttribute('id'), 'content');
+    assert.equal(await outline(main), 'none');
+    await page.keyboard.press('Tab');
+    assert.equal(await active.evaluate(node => node.closest('main')?.id), 'content');
+    assert.equal(await outline(active), 'solid');
+  } finally {
+    await page.close();
+  }
+});
+
 test('public page JSON-LD uses canonical URLs and follows in-place navigation', async () => {
   const siteUrl = 'https://dex-pool-explorer.example';
   for (const [path, type] of [['/?ref=smoke', 'WebApplication'], ['/about', 'AboutPage'], ['/privacy', 'WebPage']]) {
