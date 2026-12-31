@@ -30,8 +30,15 @@ class Pages(Site site, List<Manifests.Module> modules)
 
         app.MapMethods("/robots.txt", Reads, () => Results.Text(site.IsPrivate
             ? "User-agent: *\nDisallow: /\n"
-            : $"User-agent: *\nDisallow: /api/\nSitemap: {site.Url}/sitemap.xml\n"));
+            : $"User-agent: *\nDisallow: /api/\nContent-Signal: ai-train=yes, search=yes, ai-input=yes\nSitemap: {site.Url}/sitemap.xml\n"));
         app.MapMethods("/sitemap.xml", Reads, () => Results.Content(SitemapXml(pages), "application/xml; charset=utf-8"));
+        if (!site.IsPrivate)
+            app.MapMethods("/llms.txt", Reads, () =>
+            {
+                var links = pages.Where(page => page.Indexable && !page.Path.Contains('['))
+                    .Select(page => $"- [{page.Text("title") ?? site.Name}]({site.Url}{page.Path})");
+                return Results.Text($"# {site.Name}\n\n> {site.Description}\n\n{string.Join("\n", links)}\n", "text/plain");
+            });
         // The bare-project manual. Delete welcome.html when you build the home page.
         if (File.Exists("welcome.html"))
             app.MapMethods("/", Reads, () => Results.Content(File.ReadAllText("welcome.html"), "text/html; charset=utf-8"));
@@ -146,6 +153,8 @@ class Pages(Site site, List<Manifests.Module> modules)
             await response.WriteAsJsonAsync(new { state, head });
             return;
         }
+        if (head.Canonical is not null && context.Request.Path == "/")
+            response.Headers.Append("Link", "</llms.txt>; rel=\"describedby\"; type=\"text/plain\"");
         var html = Html(state, head);
         response.ContentType = "text/html; charset=utf-8";
         await response.WriteAsync(html);
