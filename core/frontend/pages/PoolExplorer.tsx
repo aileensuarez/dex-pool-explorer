@@ -1,3 +1,5 @@
+import { usePublicTool } from '../publicTool';
+import { poolTool } from '../poolTool';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import NetworkComparison from '../components/NetworkComparison';
 import { Slot } from '../../../generated/slots';
@@ -189,6 +191,7 @@ function Comparison({ network, pool, chart, onChartChange }: {
 }
 
 export default function PoolExplorer() {
+  usePublicTool(poolTool);
   const [network, setNetwork] = useState<Network>(networks[0]);
   const [pool, setPool] = useState<Pool>(pools[0]);
   const [mode, setMode] = useState<'pool' | 'networks' | 'extension'>('pool');

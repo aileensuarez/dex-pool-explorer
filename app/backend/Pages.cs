@@ -7,6 +7,21 @@ namespace App.Backend;
 /// <summary>Wiring for pages: one route per manifest page, plus robots, sitemap and the welcome page.</summary>
 class Pages(Site site, List<Manifests.Module> modules)
 {
+    private string? guide;
+
+    private static bool PrefersMarkdown(HttpRequest request)
+    {
+        var accept = request.GetTypedHeaders().Accept;
+        double Quality(string type) => accept
+            .Where(item => string.Equals(item.MediaType.Value, type, StringComparison.OrdinalIgnoreCase))
+            .Select(item => item.Quality ?? 1).DefaultIfEmpty(-1).Max();
+        var html = Quality("text/html");
+        if (html < 0) html = Quality("text/*");
+        if (html < 0) html = Quality("*/*");
+        var markdown = Quality("text/markdown");
+        return markdown > 0 && markdown > html;
+    }
+
     private const string Vite = "http://localhost:5173";
     private static readonly string[] Reads = ["GET", "HEAD"];
     private readonly bool dev = Environment.GetEnvironmentVariable("APP_DEV") == "1";
@@ -33,12 +48,20 @@ class Pages(Site site, List<Manifests.Module> modules)
             : $"User-agent: *\nDisallow: /api/\nContent-Signal: ai-train=yes, search=yes, ai-input=yes\nSitemap: {site.Url}/sitemap.xml\n"));
         app.MapMethods("/sitemap.xml", Reads, () => Results.Content(SitemapXml(pages), "application/xml; charset=utf-8"));
         if (!site.IsPrivate)
-            app.MapMethods("/llms.txt", Reads, () =>
+        {
+            var links = pages.Where(page => page.Indexable && !page.Path.Contains('['))
+                .Select(page => $"- [{page.Text("title") ?? site.Name}]({site.Url}{page.Path})");
+            guide = $"# {site.Name}\n\n> {site.Description}\n\n{string.Join("\n", links)}\n";
+            app.MapMethods("/llms.txt", Reads, () => Results.Text(guide, "text/plain"));
+            const string skills = ".well-known/agent-skills/";
+            foreach (var file in new[] { "index.json", "compare-dex-pools/SKILL.md" })
             {
-                var links = pages.Where(page => page.Indexable && !page.Path.Contains('['))
-                    .Select(page => $"- [{page.Text("title") ?? site.Name}]({site.Url}{page.Path})");
-                return Results.Text($"# {site.Name}\n\n> {site.Description}\n\n{string.Join("\n", links)}\n", "text/plain");
-            });
+                var root = dev ? "public" : Environment.GetEnvironmentVariable("STATIC_DIR") ?? "dist/client";
+                var type = file.EndsWith(".json") ? "application/json" : "text/markdown";
+                app.MapMethods("/" + skills + file, Reads, () => Results.File(
+                    Path.GetFullPath(Path.Combine(root, skills, file)), type + "; charset=utf-8"));
+            }
+        }
         // The bare-project manual. Delete welcome.html when you build the home page.
         if (File.Exists("welcome.html"))
             app.MapMethods("/", Reads, () => Results.Content(File.ReadAllText("welcome.html"), "text/html; charset=utf-8"));
@@ -144,7 +167,8 @@ class Pages(Site site, List<Manifests.Module> modules)
         var response = context.Response;
         // An error keeps its own status code, such as 405, while showing one of the error pages.
         if (state.Status == 200 || response.StatusCode < 400) response.StatusCode = state.Status;
-        response.Headers.Vary = "x-page";
+        var home = head.Canonical is not null && context.Request.Path == "/" && guide is not null;
+        response.Headers.Vary = home ? "x-page, Accept" : "x-page";
         // In-place navigation asks for the page's data instead of HTML.
         if (context.Request.Headers.ContainsKey("x-page"))
         {
@@ -153,8 +177,16 @@ class Pages(Site site, List<Manifests.Module> modules)
             await response.WriteAsJsonAsync(new { state, head });
             return;
         }
-        if (head.Canonical is not null && context.Request.Path == "/")
+        if (home)
+        {
             response.Headers.Append("Link", "</llms.txt>; rel=\"describedby\"; type=\"text/plain\"");
+            if (PrefersMarkdown(context.Request))
+            {
+                response.ContentType = "text/markdown; charset=utf-8";
+                await response.WriteAsync(guide!);
+                return;
+            }
+        }
         var html = Html(state, head);
         response.ContentType = "text/html; charset=utf-8";
         await response.WriteAsync(html);

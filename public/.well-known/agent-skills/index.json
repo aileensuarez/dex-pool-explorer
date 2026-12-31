@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "compare-dex-pools",
+      "type": "skill-md",
+      "description": "Compare DEX pool readings across providers and interpret a replay without confusing sample prices with current quotes.",
+      "url": "https://dex-pool-explorer.codigoai.dev/.well-known/agent-skills/compare-dex-pools/SKILL.md",
+      "digest": "sha256:6126d34701da9ce091750288ad8beca23f90333269da949d2f3940b30664b735"
+    }
+  ]
+}
